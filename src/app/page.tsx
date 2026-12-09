@@ -2,7 +2,7 @@
 
 import Header from "../components/Header";
 import Hero from "../components/Hero";
-import ImmediateJoiner from "../components/ImmediateJoiner";
+import Activities from "../components/Activities";
 import About from "../components/About";
 import DeveloperInAction from "../components/DeveloperInAction";
 import Experience from "../components/Experience";
@@ -20,7 +20,7 @@ export default function Home() {
     <div className="min-h-screen bg-gray-900 text-white">
       <Header />
       <Hero />
-      <ImmediateJoiner />
+      <Activities />
       <About />
       <DeveloperInAction />
       <Experience />
