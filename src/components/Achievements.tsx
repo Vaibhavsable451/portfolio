@@ -9,6 +9,8 @@ interface Achievement {
   platform: string;
   username: string;
   url: string;
+  image?: string;
+  images?: string[];
   icon: React.ComponentType<{ className?: string }>;
   color: string;
   badgeBg: string;
@@ -73,6 +75,49 @@ const achievementsData: Achievement[] = [
       'Solved 41+ coding problems on CodeChef, achieved a 73% Python Skill Test score, and strengthened Data Structures & Algorithms (DSA), Python programming, and problem-solving skills through consistent coding practice.',
     highlight: '73% Python Skill Test & 41+ Problems Solved',
   },
+  {
+    id: 'tensortonic',
+    platform: 'TensorTonic',
+    username: 'vs2ibha',
+    url: 'https://www.tensortonic.com/profile/vs2ibha',
+    images: [
+      '/tensortonic-transformer-badge.png',
+      '/tensortonic-25-problems-badge-badge.png',
+      '/tensortonic-50-problems-badge-badge.png',
+      '/tensortonic-75-problems-badge-badge.png',
+      '/tensortonic-100-problems-badge-badge.png',
+    ],
+    icon: FiAward,
+    color: 'from-emerald-500 to-teal-600',
+    badgeBg: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
+    badgeText: '100 AI/ML Solved',
+    stats: [
+      { label: 'Problems Solved', value: '100' },
+      { label: 'Specialty', value: 'AI / ML' },
+      { label: 'Milestone', value: 'Transformer Badge' },
+    ],
+    description:
+      'Solved 100 AI/ML problems on TensorTonic, with hands-on practice across machine learning and transformer concepts. Earned the TensorTonic Transformer badge by implementing transformer concepts from scratch.',
+    highlight: '100 AI/ML Problems Solved',
+  },
+  {
+    id: 'kaggle',
+    platform: 'Kaggle',
+    username: 'vaibhavdlshd',
+    url: 'https://www.kaggle.com/vaibhavdlshd/competitions',
+    icon: FiTrendingUp,
+    color: 'from-sky-500 to-cyan-600',
+    badgeBg: 'bg-sky-500/10 text-sky-400 border-sky-500/30',
+    badgeText: 'Competition Profile',
+    stats: [
+      { label: 'Platform', value: 'Kaggle' },
+      { label: 'Focus', value: 'ML Competitions' },
+      { label: 'Skills', value: 'Data Science' },
+    ],
+    description:
+      'Kaggle competition profile featuring machine learning, data science, and predictive modeling challenges focused on building practical end-to-end solutions.',
+    highlight: 'Active ML Competition Participation',
+  },
 ];
 
 const Achievements = () => {
@@ -91,18 +136,18 @@ const Achievements = () => {
           className="text-center mb-16"
         >
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 mb-4 text-sm font-semibold">
-            <FiAward className="text-amber-400" /> Competitive Programming & Badges
+            <FiAward className="text-amber-400" /> Competitive Programming & AI Badges
           </div>
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            🏆 Coding Achievements & Profiles
+            🏆 Coding, AI & Data Science Achievements
           </h2>
           <div className="w-24 h-1 bg-amber-500 mx-auto mb-8 rounded-full"></div>
           <p className="text-lg text-gray-300 max-w-3xl mx-auto">
-            Consistent coding practice across LeetCode, CodeChef, and Codeforces to strengthen Data Structures, Algorithms, and AI problem-solving logic.
+            Consistent practice across coding, AI/ML, and data science platforms to strengthen algorithms, machine learning, and real-world problem-solving skills.
           </p>
         </motion.div>
 
-        {/* Platform Cards Grid - 3 cards side by side */}
+        {/* Platform Cards Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
           {achievementsData.map((item, index) => {
             const IconComponent = item.icon;
@@ -143,6 +188,24 @@ const Achievements = () => {
                     <FiCheckCircle className="shrink-0 text-amber-400" />
                     <span>{item.highlight}</span>
                   </div>
+
+                  {(item.images || (item.image ? [item.image] : [])).length > 0 && (
+                    <div className="mb-6 grid grid-cols-2 gap-2 rounded-xl border border-emerald-500/30 bg-gray-950 p-2">
+                      {(item.images || [item.image!]).map((badgeImage, badgeIndex) => (
+                        <div
+                          key={badgeImage}
+                          className={`overflow-hidden rounded-lg bg-gray-900 ${badgeIndex === 0 && item.images ? 'col-span-2' : ''}`}
+                        >
+                          <img
+                            src={badgeImage}
+                            alt={`${item.platform} achievement badge ${badgeIndex + 1}`}
+                            className={`mx-auto h-auto w-full object-contain ${badgeIndex === 0 && item.images ? 'max-h-72' : 'max-h-44'}`}
+                            loading="lazy"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  )}
 
                   {/* Description */}
                   <p className="text-gray-300 text-sm mb-6 leading-relaxed">

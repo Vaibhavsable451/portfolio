@@ -174,13 +174,13 @@ const Projects = () => {
     {
   id: 3,
 
-  title: 'AI Governance & ML Observability Platform',
+  title: 'Autonomous Enterprise Decision Intelligence Agent',
 
-  description: 'End-to-end AI/ML governance platform for monitoring, evaluating, securing, and governing production AI systems. Includes RAG, LLM evaluation, drift detection, fairness, explainability, PII protection, risk scoring, Human-in-the-Loop review, audit logging, and AWS observability.',
+  description: 'An AI-powered autonomous enterprise decision intelligence platform that transforms business data into actionable insights using multi-agent orchestration, LangGraph workflows, and Retrieval-Augmented Generation (RAG). Enables intelligent planning, data analysis, predictive ML modeling, semantic retrieval, contextual reasoning, and automated decision reporting with human-in-the-loop capabilities.',
 
-  image: '/Deeplaerning.mp4',
+  image: '/Deep.mp4',
 
-  poster: '/Deeplaerning1.png',
+  poster: '/Deep1.png',
 
   technologies: [
     'Python',
@@ -188,24 +188,29 @@ const Projects = () => {
     'Streamlit',
     'LangChain',
     'LangGraph',
+    'Agentic AI',
+    'Multi-Agent Systems',
+    'MCP',
     'RAG',
-    'MLflow',
+    'Hybrid Search',
+    'Pinecone',
+    'ChromaDB',
+    'Groq LLM',
+    'Google Gemini',
+    'OpenAI',
     'Scikit-learn',
-    'SHAP',
-    'Docker',
-    'Kubernetes',
-    'k3s',
-    'AWS EC2',
-    'Amazon ECR',
-    'CloudWatch',
-    'AWS Lambda',
-    'AI Governance',
-    'MLOps'
+    'AutoML',
+    'Predictive Analytics',
+    'Decision Intelligence',
+    'Human-in-the-Loop',
+    'MLflow',
+    'Data Analytics',
+    'Enterprise AI'
   ],
 
-  githubUrl: 'https://github.com/Vaibhavsable451/-ML-Governance-AI-Observability-Platform.git',
+  githubUrl: 'https://github.com/Vaibhavsable451/Autonomous-Enterprise-Decision-Intelligence-Agent',
 
-  liveUrl: 'http://16.192.79.15:30080/',
+  liveUrl: 'https://autonomous-enterprise-decision-intelligence-agent-2z6zy5r3lauw.streamlit.app/',
 
  
 },
@@ -572,6 +577,7 @@ const Projects = () => {
       githubUrl: 'https://github.com/Vaibhavsable451/Resume-Anlayzer.git',
       liveUrl: 'https://resume-anlayzer.onrender.com/'
     },
+    
     {
       id: 20,
       title: 'AI-Powered Fitness App',
